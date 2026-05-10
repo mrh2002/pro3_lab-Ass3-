@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.EnrollmentController"
+      stylesheets="@../styles/style.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <!-- العنوان -->
+    <Label styleClass="title" text="Student Course Enrollment System" />
+
+    <!-- نموذج الإدخال -->
+    <GridPane hgap="15" vgap="10" styleClass="form-pane">
+        <Label text="Student:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <ComboBox fx:id="studentCombo" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200" promptText="Select Student" />
+
+        <Label text="Course:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <ComboBox fx:id="courseCombo" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="200" promptText="Select Course" />
+
+        <Label text="Enrollment Date:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <DatePicker fx:id="enrollmentDate" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200" />
+
+        <HBox spacing="10" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.columnSpan="2">
+            <Button text="Add" onAction="#addHandle" styleClass="btn-primary" />
+            <Button text="Update" onAction="#updateHandle" styleClass="btn-warning" />
+            <Button text="Delete" onAction="#deleteHandle" styleClass="btn-danger" />
+            <Button text="View All" onAction="#viewHandle" styleClass="btn-secondary" />
+        </HBox>
+    </GridPane>
+
+    <!-- الجدول -->
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colEnrollmentId" text="Enrollment ID" prefWidth="100" />
+            <TableColumn fx:id="colStudentName" text="Student Name" prefWidth="200" />
+            <TableColumn fx:id="colCourseName" text="Course Name" prefWidth="200" />
+            <TableColumn fx:id="colEnrollmentDate" text="Enrollment Date" prefWidth="150" />
+        </columns>
+        <placeholder>
+            <Label text="No enrollments found. Click 'View All' to load data." />
+        </placeholder>
+    </TableView>
+
+</VBox>
